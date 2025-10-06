@@ -8,7 +8,7 @@ import ProtectedRoute from '@/components/ProtectedRoute';
 import PaymentMethods, { PaymentMethod } from '@/components/PaymentMethods';
 import PaymentProcessor from '@/components/PaymentProcessor';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, CheckCircle } from 'lucide-react';
+import { ArrowLeft, CircleCheck as CheckCircle } from 'lucide-react';
 import Link from 'next/link';
 
 type CheckoutStep = 'payment-method' | 'processing' | 'success';

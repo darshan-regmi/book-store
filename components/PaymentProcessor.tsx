@@ -6,7 +6,7 @@ import { useAuth } from '@/lib/auth';
 import { useCart } from '@/lib/cart';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Loader2, ArrowLeft } from 'lucide-react';
+import { Loader as Loader2, ArrowLeft } from 'lucide-react';
 
 // Import payment handlers
 import { createStripePaymentIntent, getStripe } from '@/lib/payments/stripe';
