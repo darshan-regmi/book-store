@@ -10,6 +10,13 @@ A complete, production-ready Next.js web application for selling digital e-books
 - Role-based access control (user/admin)
 - Protected routes and admin dashboard
 
+### 💳 Multiple Payment Options
+- **International**: Stripe, PayPal, Google Pay, Apple Pay
+- **Nepal**: eSewa, Khalti
+- **India**: Razorpay
+- **Security**: PCI DSS compliant payment processing
+- **Flexibility**: Easy to add new payment methods
+
 ### 📚 E-Book Catalog
 - Beautiful book grid with cover images
 - Search and filtering functionality
@@ -19,8 +26,9 @@ A complete, production-ready Next.js web application for selling digital e-books
 ### 🛒 Shopping Cart & Checkout
 - Persistent cart with localStorage
 - Add/remove items and update quantities
-- Simple checkout flow (no payment gateway)
+- Multi-step checkout with payment selection
 - Order confirmation and success pages
+- Real-time payment processing
 
 ### 👤 User Profile & Orders
 - User profile with order history
@@ -33,6 +41,7 @@ A complete, production-ready Next.js web application for selling digital e-books
 - Order tracking and management
 - Analytics and performance metrics
 - User management capabilities
+- Payment method analytics
 
 ### 📱 Responsive Design
 - Mobile-first approach
@@ -45,7 +54,64 @@ A complete, production-ready Next.js web application for selling digital e-books
 - **Frontend**: Next.js 13, React 18, TypeScript
 - **Styling**: Tailwind CSS, shadcn/ui components
 - **Backend**: Firebase (Auth, Firestore), Supabase (Storage)
+- **Payments**: Stripe, PayPal, eSewa, Khalti, Razorpay, Google Pay, Apple Pay
 - **Deployment**: Optimized for static export
+
+## Payment Gateway Setup
+
+### 1. Stripe (International)
+
+1. Create account at [stripe.com](https://stripe.com)
+2. Get API keys from Dashboard → Developers → API keys
+3. Add to `.env.local`:
+   ```env
+   NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
+   STRIPE_SECRET_KEY=sk_test_...
+   ```
+
+### 2. PayPal (International)
+
+1. Create account at [developer.paypal.com](https://developer.paypal.com)
+2. Create app and get Client ID and Secret
+3. Add to `.env.local`:
+   ```env
+   NEXT_PUBLIC_PAYPAL_CLIENT_ID=your_client_id
+   PAYPAL_CLIENT_SECRET=your_client_secret
+   ```
+
+### 3. eSewa (Nepal)
+
+1. Register merchant account at [esewa.com.np](https://esewa.com.np)
+2. Get merchant credentials
+3. Add to `.env.local`:
+   ```env
+   NEXT_PUBLIC_ESEWA_MERCHANT_ID=your_merchant_id
+   NEXT_PUBLIC_ESEWA_SECRET_KEY=your_secret_key
+   ```
+
+### 4. Khalti (Nepal)
+
+1. Create merchant account at [khalti.com](https://khalti.com)
+2. Get API keys from dashboard
+3. Add to `.env.local`:
+   ```env
+   NEXT_PUBLIC_KHALTI_PUBLIC_KEY=your_public_key
+   KHALTI_SECRET_KEY=your_secret_key
+   ```
+
+### 5. Razorpay (India)
+
+1. Create account at [razorpay.com](https://razorpay.com)
+2. Get API keys from Dashboard → Settings → API Keys
+3. Add to `.env.local`:
+   ```env
+   NEXT_PUBLIC_RAZORPAY_KEY_ID=your_key_id
+   RAZORPAY_KEY_SECRET=your_key_secret
+   ```
+
+### 6. Google Pay & Apple Pay
+
+These are automatically available on supported devices and browsers. No additional setup required for basic functionality.
 
 ## Backend Setup
 
@@ -199,6 +265,15 @@ NEXT_PUBLIC_FIREBASE_APP_ID=your-app-id
 # Supabase Configuration
 NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+
+# Payment Gateway Configuration
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_your_stripe_key
+STRIPE_SECRET_KEY=sk_test_your_stripe_secret
+NEXT_PUBLIC_PAYPAL_CLIENT_ID=your_paypal_client_id
+PAYPAL_CLIENT_SECRET=your_paypal_secret
+NEXT_PUBLIC_ESEWA_MERCHANT_ID=your_esewa_merchant_id
+NEXT_PUBLIC_KHALTI_PUBLIC_KEY=your_khalti_public_key
+NEXT_PUBLIC_RAZORPAY_KEY_ID=your_razorpay_key_id
 ```
 
 ### 3. Run Development Server
@@ -223,18 +298,28 @@ npm run start
 │   ├── admin/             # Admin dashboard pages
 │   ├── auth/              # Authentication pages
 │   ├── books/             # Book catalog and details
+│   ├── checkout/          # Payment and checkout flow
 │   ├── api/               # API routes
+│   │   └── payments/      # Payment gateway APIs
 │   └── ...
 ├── components/            # Reusable React components
 │   ├── ui/                # shadcn/ui components
 │   ├── BookCard.tsx       # Book display component
 │   ├── Layout.tsx         # Main layout wrapper
+│   ├── PaymentMethods.tsx # Payment method selection
+│   ├── PaymentProcessor.tsx # Payment processing
 │   └── ProtectedRoute.tsx # Route protection
 ├── lib/                   # Utility libraries
 │   ├── firebase.ts        # Firebase configuration
 │   ├── supabase.ts        # Supabase configuration
 │   ├── auth.tsx           # Authentication context
 │   ├── cart.tsx           # Shopping cart context
+│   ├── payments/          # Payment gateway integrations
+│   │   ├── stripe.ts      # Stripe integration
+│   │   ├── paypal.ts      # PayPal integration
+│   │   ├── esewa.ts       # eSewa integration
+│   │   ├── khalti.ts      # Khalti integration
+│   │   └── razorpay.ts    # Razorpay integration
 │   └── utils.ts           # Utility functions
 └── ...
 ```
@@ -253,6 +338,12 @@ npm run start
 - Calculate totals and item counts
 - Clear cart after purchase
 
+### Payment Processing (`/components/PaymentMethods.tsx`)
+- Multi-gateway payment support
+- Regional payment method detection
+- Secure payment processing
+- Transaction verification and recording
+
 ### Protected Routes (`/components/ProtectedRoute.tsx`)
 - Redirect unauthenticated users to login
 - Admin-only route protection
@@ -267,8 +358,18 @@ npm run start
 ### Order Processing (`/app/api/checkout/route.ts`)
 - Server-side order creation
 - Order validation and processing
+- Payment method recording
 - Integration with Firestore
 - Order confirmation system
+
+### Payment Gateway Integration
+- **Stripe**: Credit/debit cards worldwide
+- **PayPal**: Global digital wallet
+- **eSewa**: Nepal's leading digital wallet
+- **Khalti**: Popular Nepali payment system
+- **Razorpay**: Comprehensive Indian payment solution
+- **Google Pay**: Quick mobile payments
+- **Apple Pay**: Secure iOS payments
 
 ## Admin Features
 
@@ -284,8 +385,21 @@ npm run start
 
 - **Book Management**: Add, edit, delete books
 - **Order Tracking**: View and manage all orders
+- **Payment Analytics**: Monitor payment method usage
 - **User Analytics**: View user statistics
 - **Content Control**: Feature/unfeature books
+
+## Payment Method Comparison
+
+| Method | Regions | Fees | Setup Difficulty | User Experience |
+|--------|---------|------|------------------|------------------|
+| Stripe | Global | 2.9% + $0.30 | Easy | Excellent |
+| PayPal | Global | 2.9% + $0.30 | Easy | Good |
+| Google Pay | Global | 2.9% | Easy | Excellent |
+| Apple Pay | Global | 2.9% | Easy | Excellent |
+| eSewa | Nepal | 1.5% | Medium | Good |
+| Khalti | Nepal | 1.5% | Medium | Good |
+| Razorpay | India | 2% | Easy | Excellent |
 
 ## Sample Data
 
@@ -321,10 +435,17 @@ To get started quickly, you can add sample books through the admin interface or 
 - Supabase storage policies control access
 - Upload restrictions for file types and sizes
 
+### Payment Security
+- PCI DSS compliant payment processing
+- Secure API key management
+- Transaction verification
+- Encrypted payment data transmission
+
 ### API Security
 - Server-side validation for all operations
 - Authentication required for sensitive operations
 - Input sanitization and validation
+- Payment webhook verification
 
 ## Customization
 
@@ -337,6 +458,12 @@ To get started quickly, you can add sample books through the admin interface or 
 - Follow the existing patterns for new pages
 - Use the context providers for state management
 - Implement proper error handling and loading states
+
+### Adding New Payment Methods
+1. Create integration file in `/lib/payments/`
+2. Add API routes in `/app/api/payments/`
+3. Update `PaymentMethods.tsx` component
+4. Add environment variables
 
 ### Database Schema
 - Add new collections as needed
@@ -360,15 +487,24 @@ The output will be in the `out/` directory, ready for deployment to any static h
 - Firebase Hosting
 - AWS S3 + CloudFront
 
+### Environment Variables for Production
+Make sure to set all required environment variables in your deployment platform:
+- Firebase configuration
+- Supabase configuration  
+- Payment gateway API keys
+- Base URL for callbacks
+
 ## Support
 
 For issues or questions:
 
 1. Check the Firebase console for errors
 2. Check the Supabase dashboard for storage issues
+3. Verify payment gateway configurations
 3. Review browser console for client-side issues
 4. Verify Firestore rules and Supabase policies
 5. Ensure all environment variables are set correctly
+6. Test payment flows in sandbox/test mode first
 
 ## License
 

@@ -163,10 +163,10 @@ export default function CartPage() {
               <Button
                 className="w-full"
                 size="lg"
-                onClick={handleCheckout}
+                onClick={() => router.push('/checkout')}
                 disabled={processing}
               >
-                {processing ? 'Processing...' : 'Checkout'}
+                Proceed to Checkout
               </Button>
               
               <div className="text-center">
