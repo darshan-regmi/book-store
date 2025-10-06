@@ -189,7 +189,7 @@ export default function BookDetailPage() {
                 </Button>
                 
                 <Link href="/cart">
-                  <Button variant="outline" className="w-full" size="lg">
+                  <Button variant="outline" onClick={handleAddToCart} className="w-full" size="lg">
                     Buy Now
                   </Button>
                 </Link>
