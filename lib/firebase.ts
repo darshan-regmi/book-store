@@ -5,14 +5,14 @@ import { getFirestore, Firestore } from 'firebase/firestore';
 
 // Firebase config - Replace these placeholders with your actual Firebase config
 const firebaseConfig = {
-  apiKey: "AIzaSyD-1VyklB2BLBIGLKoqorksi8Rm7NAw_qM",
-  authDomain: "bookstore-a5cb6.firebaseapp.com",
-  databaseURL: "https://bookstore-a5cb6-default-rtdb.firebaseio.com",
-  projectId: "bookstore-a5cb6",
-  storageBucket: "bookstore-a5cb6.firebasestorage.app",
-  messagingSenderId: "310861806558",
-  appId: "1:310861806558:web:1ad49ff8f0be9a7946fb4f",
-  measurementId: "G-758CR36GCM"
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  databaseURL: process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL,
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
 };
 
 // Initialize Firebase

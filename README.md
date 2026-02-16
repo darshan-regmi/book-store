@@ -5,12 +5,14 @@ A complete, production-ready Next.js web application for selling digital e-books
 ## Features
 
 ### 🔐 User Authentication
+
 - Email/password authentication
 - Google OAuth integration
 - Role-based access control (user/admin)
 - Protected routes and admin dashboard
 
 ### 💳 Multiple Payment Options
+
 - **International**: Stripe, PayPal, Google Pay, Apple Pay
 - **Nepal**: eSewa, Khalti
 - **India**: Razorpay
@@ -18,12 +20,14 @@ A complete, production-ready Next.js web application for selling digital e-books
 - **Flexibility**: Easy to add new payment methods
 
 ### 📚 E-Book Catalog
+
 - Beautiful book grid with cover images
 - Search and filtering functionality
 - Detailed book pages with descriptions
 - Featured books section
 
 ### 🛒 Shopping Cart & Checkout
+
 - Persistent cart with localStorage
 - Add/remove items and update quantities
 - Multi-step checkout with payment selection
@@ -31,12 +35,14 @@ A complete, production-ready Next.js web application for selling digital e-books
 - Real-time payment processing
 
 ### 👤 User Profile & Orders
+
 - User profile with order history
 - Digital library for purchased books
 - Secure download links for owned books
 - Account settings and preferences
 
 ### 🔧 Admin Dashboard
+
 - Book management (add, edit, delete)
 - Order tracking and management
 - Analytics and performance metrics
@@ -44,6 +50,7 @@ A complete, production-ready Next.js web application for selling digital e-books
 - Payment method analytics
 
 ### 📱 Responsive Design
+
 - Mobile-first approach
 - Clean, modern UI with Tailwind CSS
 - Smooth animations and micro-interactions
@@ -64,6 +71,7 @@ A complete, production-ready Next.js web application for selling digital e-books
 1. Create account at [stripe.com](https://stripe.com)
 2. Get API keys from Dashboard → Developers → API keys
 3. Add to `.env.local`:
+
    ```env
    NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
    STRIPE_SECRET_KEY=sk_test_...
@@ -74,6 +82,7 @@ A complete, production-ready Next.js web application for selling digital e-books
 1. Create account at [developer.paypal.com](https://developer.paypal.com)
 2. Create app and get Client ID and Secret
 3. Add to `.env.local`:
+
    ```env
    NEXT_PUBLIC_PAYPAL_CLIENT_ID=your_client_id
    PAYPAL_CLIENT_SECRET=your_client_secret
@@ -84,6 +93,7 @@ A complete, production-ready Next.js web application for selling digital e-books
 1. Register merchant account at [esewa.com.np](https://esewa.com.np)
 2. Get merchant credentials
 3. Add to `.env.local`:
+
    ```env
    NEXT_PUBLIC_ESEWA_MERCHANT_ID=your_merchant_id
    NEXT_PUBLIC_ESEWA_SECRET_KEY=your_secret_key
@@ -94,6 +104,7 @@ A complete, production-ready Next.js web application for selling digital e-books
 1. Create merchant account at [khalti.com](https://khalti.com)
 2. Get API keys from dashboard
 3. Add to `.env.local`:
+
    ```env
    NEXT_PUBLIC_KHALTI_PUBLIC_KEY=your_public_key
    KHALTI_SECRET_KEY=your_secret_key
@@ -104,6 +115,7 @@ A complete, production-ready Next.js web application for selling digital e-books
 1. Create account at [razorpay.com](https://razorpay.com)
 2. Get API keys from Dashboard → Settings → API Keys
 3. Add to `.env.local`:
+
    ```env
    NEXT_PUBLIC_RAZORPAY_KEY_ID=your_key_id
    RAZORPAY_KEY_SECRET=your_key_secret
@@ -327,35 +339,41 @@ npm run start
 ## Key Features Explained
 
 ### Authentication Context (`/lib/auth.tsx`)
+
 - Manages user state across the app
 - Handles sign in/up with email and Google
 - Creates user profiles in Firestore
 - Provides role-based access control
 
 ### Shopping Cart (`/lib/cart.tsx`)
+
 - Persistent cart using localStorage
 - Add, remove, and update quantities
 - Calculate totals and item counts
 - Clear cart after purchase
 
 ### Payment Processing (`/components/PaymentMethods.tsx`)
+
 - Multi-gateway payment support
 - Regional payment method detection
 - Secure payment processing
 - Transaction verification and recording
 
 ### Protected Routes (`/components/ProtectedRoute.tsx`)
+
 - Redirect unauthenticated users to login
 - Admin-only route protection
 - Loading states during auth checks
 
 ### Book Management
+
 - CRUD operations for books (admin only)
 - File uploads for covers and book files
 - Search and filtering capabilities
 - Featured books system
 
 ### Order Processing (`/app/api/checkout/route.ts`)
+
 - Server-side order creation
 - Order validation and processing
 - Payment method recording
@@ -363,6 +381,7 @@ npm run start
 - Order confirmation system
 
 ### Payment Gateway Integration
+
 - **Stripe**: Credit/debit cards worldwide
 - **PayPal**: Global digital wallet
 - **eSewa**: Nepal's leading digital wallet
@@ -424,24 +443,28 @@ To get started quickly, you can add sample books through the admin interface or 
 ## Security Considerations
 
 ### Firestore Security Rules
+
 - Users can only access their own data
 - Admin role required for book management
 - Public read access for book catalog
 - Secure order and user data access
 
 ### File Security
+
 - Cover images are publicly readable
 - Book files require authentication
 - Supabase storage policies control access
 - Upload restrictions for file types and sizes
 
 ### Payment Security
+
 - PCI DSS compliant payment processing
 - Secure API key management
 - Transaction verification
 - Encrypted payment data transmission
 
 ### API Security
+
 - Server-side validation for all operations
 - Authentication required for sensitive operations
 - Input sanitization and validation
@@ -450,22 +473,26 @@ To get started quickly, you can add sample books through the admin interface or 
 ## Customization
 
 ### Styling
+
 - Modify `tailwind.config.ts` for custom colors
 - Update `app/globals.css` for global styles
 - Customize component styles in individual files
 
 ### Adding New Features
+
 - Follow the existing patterns for new pages
 - Use the context providers for state management
 - Implement proper error handling and loading states
 
 ### Adding New Payment Methods
+
 1. Create integration file in `/lib/payments/`
 2. Add API routes in `/app/api/payments/`
 3. Update `PaymentMethods.tsx` component
 4. Add environment variables
 
 ### Database Schema
+
 - Add new collections as needed
 - Update security rules accordingly
 - Maintain data relationships properly
@@ -473,6 +500,7 @@ To get started quickly, you can add sample books through the admin interface or 
 ## Deployment
 
 ### Static Export
+
 This app is configured for static export:
 
 ```bash
@@ -482,13 +510,16 @@ npm run build
 The output will be in the `out/` directory, ready for deployment to any static hosting service.
 
 ### Recommended Platforms
+
 - Vercel (recommended for Next.js)
 - Netlify
 - Firebase Hosting
 - AWS S3 + CloudFront
 
 ### Environment Variables for Production
+
 Make sure to set all required environment variables in your deployment platform:
+
 - Firebase configuration
 - Supabase configuration  
 - Payment gateway API keys
@@ -501,10 +532,10 @@ For issues or questions:
 1. Check the Firebase console for errors
 2. Check the Supabase dashboard for storage issues
 3. Verify payment gateway configurations
-3. Review browser console for client-side issues
-4. Verify Firestore rules and Supabase policies
-5. Ensure all environment variables are set correctly
-6. Test payment flows in sandbox/test mode first
+4. Review browser console for client-side issues
+5. Verify Firestore rules and Supabase policies
+6. Ensure all environment variables are set correctly
+7. Test payment flows in sandbox/test mode first
 
 ## License
 

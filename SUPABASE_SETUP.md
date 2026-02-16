@@ -50,7 +50,7 @@ This guide will help you set up Supabase storage for your e-book store applicati
 
 Go to Storage → Policies and add these policies:
 
-#### For `book-covers` bucket:
+#### For `book-covers` bucket
 
 ```sql
 -- Allow everyone to read cover images
@@ -79,7 +79,7 @@ FOR DELETE USING (
 );
 ```
 
-#### For `book-files` bucket:
+#### For `book-files` bucket
 
 ```sql
 -- Allow authenticated users to read book files
@@ -161,16 +161,19 @@ book-files/
 ## Troubleshooting
 
 ### Upload Fails
+
 - Check file size limits in bucket settings
 - Verify MIME type is allowed
 - Check browser console for detailed errors
 
 ### Files Not Accessible
+
 - Verify bucket policies are correctly set
 - Check if bucket is public (for covers) or private (for books)
 - Ensure user is authenticated for private files
 
 ### Performance Issues
+
 - Enable CDN in Supabase settings
 - Consider image optimization for covers
 - Use appropriate file formats (WebP for images, compressed PDFs)
@@ -181,6 +184,7 @@ book-files/
 **Paid**: $0.021/GB storage, $0.09/GB bandwidth
 
 **Example monthly costs**:
+
 - 100 books (50MB each) = 5GB storage = ~$0.08/month
 - 1000 downloads (5MB avg) = 5GB bandwidth = ~$0.45/month
 - **Total**: ~$0.53/month for moderate usage

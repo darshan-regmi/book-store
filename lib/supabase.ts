@@ -57,6 +57,6 @@ export const generateFileName = (originalName: string, prefix?: string) => {
   const randomString = Math.random().toString(36).substring(2, 15);
   const extension = originalName.split('.').pop();
   const baseName = originalName.split('.').slice(0, -1).join('.');
-  
+
   return `${prefix ? `${prefix}_` : ''}${timestamp}_${randomString}_${baseName}.${extension}`;
 };
