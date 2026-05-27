@@ -253,7 +253,7 @@ const supabaseAnonKey = 'your-supabase-anon-key';
 ```bash
 git clone <repository-url>
 cd bookstore-app
-npm install
+pnpm install
 ```
 
 ### 2. Environment Variables
@@ -291,7 +291,7 @@ NEXT_PUBLIC_RAZORPAY_KEY_ID=your_razorpay_key_id
 ### 3. Run Development Server
 
 ```bash
-npm run dev
+pnpm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
@@ -299,8 +299,8 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ### 4. Build for Production
 
 ```bash
-npm run build
-npm run start
+pnpm run build
+pnpm run start
 ```
 
 ## Project Structure
@@ -504,7 +504,7 @@ To get started quickly, you can add sample books through the admin interface or 
 This app is configured for static export:
 
 ```bash
-npm run build
+pnpm run build
 ```
 
 The output will be in the `out/` directory, ready for deployment to any static hosting service.
