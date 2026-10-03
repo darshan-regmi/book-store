@@ -21,6 +21,7 @@ interface Order {
     coverImage: string;
     price: number;
     quantity: number;
+    downloadUrl?: string;
   }>;
   total: number;
   status: 'pending' | 'completed' | 'cancelled';

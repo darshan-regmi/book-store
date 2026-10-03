@@ -87,7 +87,7 @@ export default function PaymentProcessor({
       payment_method: {
         card: {
           // This would be replaced with actual card element
-        },
+        } as any,
       },
     });
 
@@ -136,7 +136,7 @@ export default function PaymentProcessor({
     await initiateRazorpayPayment(
       amount,
       orderId,
-      user.email || '',
+      user?.email || '',
       (response: any) => {
         onSuccess({ method: 'razorpay', transactionId: response.razorpay_payment_id });
       },
@@ -191,11 +191,13 @@ export default function PaymentProcessor({
   };
 
   const handleApplePayPayment = async () => {
-    if (!window.ApplePaySession) {
+    // ApplePaySession is Safari-only and absent from the DOM lib typings.
+    const ApplePaySessionApi = (window as any).ApplePaySession;
+    if (!ApplePaySessionApi) {
       throw new Error('Apple Pay not supported');
     }
 
-    const session = new ApplePaySession(3, {
+    const session = new ApplePaySessionApi(3, {
       countryCode: 'US',
       currencyCode: 'USD',
       supportedNetworks: ['visa', 'masterCard', 'amex'],
@@ -206,12 +208,12 @@ export default function PaymentProcessor({
       },
     });
 
-    session.onvalidatemerchant = (event) => {
+    session.onvalidatemerchant = (_event: any) => {
       // Validate merchant session
     };
 
-    session.onpaymentauthorized = (event) => {
-      session.completePayment(ApplePaySession.STATUS_SUCCESS);
+    session.onpaymentauthorized = (_event: any) => {
+      session.completePayment(ApplePaySessionApi.STATUS_SUCCESS);
       onSuccess({ method: 'applepay', transactionId: `ap_${Date.now()}` });
     };
 
