@@ -1,45 +1,27 @@
-'use client';
-
-import { useState, useEffect } from 'react';
-import { collection, query, where, orderBy, limit, getDocs } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
-import BookCard, { Book } from '@/components/BookCard';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import BookCard from '@/components/BookCard';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, TrendingUp, BookOpen, Users } from 'lucide-react';
-import Link from 'next/link';
+import { getFeaturedBooks } from '@/lib/firestore-server';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
 
-export default function Home() {
-  const [featuredBooks, setFeaturedBooks] = useState<Book[]>([]);
-  const [loading, setLoading] = useState(true);
+const TITLE = 'BookStore - Digital E-Book Library';
 
-  useEffect(() => {
-    const fetchFeaturedBooks = async () => {
-      try {
-        const booksRef = collection(db, 'books');
-        const q = query(
-          booksRef,
-          where('featured', '==', true),
-          orderBy('createdAt', 'desc'),
-          limit(8)
-        );
-        
-        const snapshot = await getDocs(q);
-        const books = snapshot.docs.map(doc => ({
-          id: doc.id,
-          ...doc.data(),
-          createdAt: doc.data().createdAt?.toDate()
-        })) as Book[];
-        
-        setFeaturedBooks(books);
-      } catch (error) {
-        console.error('Error fetching featured books:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+  openGraph: {
+    url: SITE_URL,
+    title: TITLE,
+    description: SITE_DESCRIPTION,
+    type: 'website',
+    siteName: SITE_NAME,
+  },
+};
 
-    fetchFeaturedBooks();
-  }, []);
+export default async function Home() {
+  const featured = await getFeaturedBooks();
+  const featuredBooks = featured.status === 'ok' ? featured.data : [];
 
   const stats = [
     { name: 'Books Available', value: '10,000+', icon: BookOpen },
@@ -58,7 +40,7 @@ export default function Home() {
               <span className="text-primary block">Great Read</span>
             </h1>
             <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-              Explore thousands of digital books from bestselling authors and discover 
+              Explore thousands of digital books from bestselling authors and discover
               new voices in literature. Start your reading journey today.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -70,7 +52,7 @@ export default function Home() {
               </Link>
               <Link href="/auth/register">
                 <Button variant="outline" size="lg">
-                  Join Now - It's Free
+                  Join Now - It&apos;s Free
                 </Button>
               </Link>
             </div>
@@ -109,35 +91,20 @@ export default function Home() {
             </p>
           </div>
 
-          {loading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {[...Array(8)].map((_, i) => (
-                <div key={i} className="animate-pulse">
-                  <div className="bg-gray-200 aspect-[3/4] rounded-lg mb-4"></div>
-                  <div className="h-4 bg-gray-200 rounded mb-2"></div>
-                  <div className="h-3 bg-gray-200 rounded mb-2 w-2/3"></div>
-                  <div className="h-3 bg-gray-200 rounded w-1/3"></div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-                {featuredBooks.map((book) => (
-                  <BookCard key={book.id} book={book} />
-                ))}
-              </div>
-              
-              <div className="text-center">
-                <Link href="/books">
-                  <Button variant="outline" size="lg" className="flex items-center space-x-2">
-                    <span>View All Books</span>
-                    <ArrowRight className="w-5 h-5" />
-                  </Button>
-                </Link>
-              </div>
-            </>
-          )}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            {featuredBooks.map((book) => (
+              <BookCard key={book.id} book={book} />
+            ))}
+          </div>
+
+          <div className="text-center">
+            <Link href="/books">
+              <Button variant="outline" size="lg" className="flex items-center space-x-2">
+                <span>View All Books</span>
+                <ArrowRight className="w-5 h-5" />
+              </Button>
+            </Link>
+          </div>
         </div>
       </section>
 

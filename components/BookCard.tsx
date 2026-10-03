@@ -1,23 +1,14 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { ShoppingCart, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { useCart } from '@/lib/cart';
+import type { Book } from '@/lib/types';
 
-export interface Book {
-  id: string;
-  title: string;
-  author: string;
-  price: number;
-  description: string;
-  coverImage: string;
-  downloadUrl?: string;
-  featured?: boolean;
-  rating?: number;
-  reviews?: number;
-  createdAt?: Date;
-}
+export type { Book };
 
 interface BookCardProps {
   book: Book;
