@@ -1,17 +1,17 @@
-# BookStore - E-Book Selling Application
+# BookStore
 
-A complete, production-ready Next.js web application for selling digital e-books with Firebase backend integration.
+A Next.js storefront for selling digital e-books, backed by Firebase.
 
 ## Features
 
-### 🔐 User Authentication
+### User authentication
 
 - Email/password authentication
 - Google OAuth integration
 - Role-based access control (user/admin)
 - Protected routes and admin dashboard
 
-### 💳 Multiple Payment Options
+### Payment options
 
 - **International**: Stripe, PayPal, Google Pay, Apple Pay
 - **Nepal**: eSewa, Khalti
@@ -19,14 +19,14 @@ A complete, production-ready Next.js web application for selling digital e-books
 - **Security**: PCI DSS compliant payment processing
 - **Flexibility**: Easy to add new payment methods
 
-### 📚 E-Book Catalog
+### Catalogue
 
-- Beautiful book grid with cover images
+- Book grid with cover images
 - Search and filtering functionality
 - Detailed book pages with descriptions
 - Featured books section
 
-### 🛒 Shopping Cart & Checkout
+### Cart and checkout
 
 - Persistent cart with localStorage
 - Add/remove items and update quantities
@@ -34,14 +34,14 @@ A complete, production-ready Next.js web application for selling digital e-books
 - Order confirmation and success pages
 - Real-time payment processing
 
-### 👤 User Profile & Orders
+### Profile and orders
 
 - User profile with order history
 - Digital library for purchased books
 - Secure download links for owned books
 - Account settings and preferences
 
-### 🔧 Admin Dashboard
+### Admin dashboard
 
 - Book management (add, edit, delete)
 - Order tracking and management
@@ -49,10 +49,10 @@ A complete, production-ready Next.js web application for selling digital e-books
 - User management capabilities
 - Payment method analytics
 
-### 📱 Responsive Design
+### Responsive design
 
 - Mobile-first approach
-- Clean, modern UI with Tailwind CSS
+- Responsive UI built with Tailwind CSS
 - Smooth animations and micro-interactions
 - Optimized for all device sizes
 
@@ -386,7 +386,7 @@ pnpm run start
 - **PayPal**: Global digital wallet
 - **eSewa**: Nepal's leading digital wallet
 - **Khalti**: Popular Nepali payment system
-- **Razorpay**: Comprehensive Indian payment solution
+- **Razorpay**: Indian payment gateway
 - **Google Pay**: Quick mobile payments
 - **Apple Pay**: Secure iOS payments
 
