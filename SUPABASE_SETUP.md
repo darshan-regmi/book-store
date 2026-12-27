@@ -123,7 +123,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
 
 ### 6. Test the Setup
 
-1. Start your development server: `npm run dev`
+1. Start your development server: `pnpm run dev`
 2. Go to the admin panel: `/admin`
 3. Try adding a new book with cover image and PDF file
 4. Check your Supabase Storage dashboard to see uploaded files

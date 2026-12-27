@@ -37,9 +37,9 @@ git branch -f main origin/main
 Node.js 20+, npm, a Firebase project, a Supabase project, and sandbox credentials for any payment provider you enable (Stripe, PayPal or eSewa).
 
 ```bash
-npm install
+pnpm install
 cp .env.example .env.local   # fill in the keys for the services you use
-npm run dev
+pnpm run dev
 ```
 
 ## Checks
@@ -47,8 +47,8 @@ npm run dev
 Run these before opening a PR:
 
 ```bash
-npm run lint
-npm run build
+pnpm run lint
+pnpm run build
 ```
 
 ## Commit style
