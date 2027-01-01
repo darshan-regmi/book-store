@@ -143,35 +143,20 @@ This application uses Firebase for authentication and database, and Supabase for
 
 ### 3. Set up Firestore Database
 
-Create the following collections with these rules:
+The access rules are in [`firestore.rules`](firestore.rules). Deploy them with:
 
-```javascript
-// Firestore Rules
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    // Users collection
-    match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
-      allow read: if request.auth != null && 
-        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
-    }
-    
-    // Books collection
-    match /books/{bookId} {
-      allow read: if true; // Public read access
-      allow write: if request.auth != null && 
-        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
-    }
-    
-    // Orders collection
-    match /orders/{orderId} {
-      allow read, write: if request.auth != null && request.auth.uid == resource.data.userId;
-      allow read: if request.auth != null && 
-        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
-    }
-  }
-}
+```bash
+firebase deploy --only firestore:rules --project <your-project-id>
+```
+
+The rules do not let clients write orders. `/api/checkout` uses the client SDK, so order creation is unavailable until it moves to the Firebase Admin SDK with user and payment verification.
+
+The order history query needs a composite index on `orders` (`userId` ascending, `createdAt` descending).
+
+To test the rules locally (needs the Firebase CLI and Java):
+
+```bash
+pnpm test:rules
 ```
 
 ### 4. Create Supabase Project
@@ -184,45 +169,7 @@ service cloud.firestore {
 
 ### 5. Configure Supabase Storage Policies
 
-For the `book-covers` bucket (public access for cover images):
-
-```sql
--- Allow public read access to cover images
-CREATE POLICY "Public read access for covers" ON storage.objects
-FOR SELECT USING (bucket_id = 'book-covers');
-
--- Allow authenticated users to upload covers (for admin)
-CREATE POLICY "Authenticated users can upload covers" ON storage.objects
-FOR INSERT WITH CHECK (bucket_id = 'book-covers' AND auth.role() = 'authenticated');
-
--- Allow authenticated users to update covers (for admin)
-CREATE POLICY "Authenticated users can update covers" ON storage.objects
-FOR UPDATE USING (bucket_id = 'book-covers' AND auth.role() = 'authenticated');
-
--- Allow authenticated users to delete covers (for admin)
-CREATE POLICY "Authenticated users can delete covers" ON storage.objects
-FOR DELETE USING (bucket_id = 'book-covers' AND auth.role() = 'authenticated');
-```
-
-For the `book-files` bucket (authenticated access for purchased books):
-
-```sql
--- Allow authenticated users to read book files (you can add more specific logic)
-CREATE POLICY "Authenticated users can read book files" ON storage.objects
-FOR SELECT USING (bucket_id = 'book-files' AND auth.role() = 'authenticated');
-
--- Allow authenticated users to upload book files (for admin)
-CREATE POLICY "Authenticated users can upload book files" ON storage.objects
-FOR INSERT WITH CHECK (bucket_id = 'book-files' AND auth.role() = 'authenticated');
-
--- Allow authenticated users to update book files (for admin)
-CREATE POLICY "Authenticated users can update book files" ON storage.objects
-FOR UPDATE USING (bucket_id = 'book-files' AND auth.role() = 'authenticated');
-
--- Allow authenticated users to delete book files (for admin)
-CREATE POLICY "Authenticated users can delete book files" ON storage.objects
-FOR DELETE USING (bucket_id = 'book-files' AND auth.role() = 'authenticated');
-```
+See [Storage policies in SUPABASE_SETUP.md](SUPABASE_SETUP.md#4-configure-storage-policies).
 
 ### 6. Update Configuration Files
 
